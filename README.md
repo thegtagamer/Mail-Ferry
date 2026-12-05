@@ -10,6 +10,14 @@ MailFerry is a desktop app that migrates Outlook archives — **`.olm` (macOS)**
 
 Built by **[Abhishek Dey](https://github.com/thegtagamer)** · [abhishek.dhnbd@gmail.com](mailto:abhishek.dhnbd@gmail.com)
 
+## Demo
+
+Walkthrough of MailFerry — connect Gmail, open an Outlook archive, and migrate.
+
+https://github.com/thegtagamer/Mail-Ferry/raw/master/docs/demo/mail-ferry.mp4
+
+([Download demo](./docs/demo/mail-ferry.mp4) · [docs/demo/mail-ferry.mp4](./docs/demo/mail-ferry.mp4))
+
 ---
 
 ## The story (short)

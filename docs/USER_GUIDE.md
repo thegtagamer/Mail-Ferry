@@ -6,6 +6,10 @@
 2. Install **Outlook** (Mac or Windows) long enough to export, if you still have access.
 3. Have a **personal Gmail** account ready as the destination.
 
+## Demo
+
+Watch the [demo walkthrough](./demo/mail-ferry.mp4) for a quick tour of Connect → archive → migrate.
+
 ## Install
 
 ### Prebuilt (recommended)

@@ -2,6 +2,7 @@
 
 | Doc | What it covers |
 |-----|----------------|
+| [demo/mail-ferry.mp4](./demo/mail-ferry.mp4) | Demo walkthrough video |
 | [STORY.md](./STORY.md) | Why the app exists — GMU alumni mailbox shutdown, refined narrative |
 | [FEATURES.md](./FEATURES.md) | Feature list for v1.0 |
 | [USER_GUIDE.md](./USER_GUIDE.md) | Export, connect, migrate, First Mate, troubleshooting |
