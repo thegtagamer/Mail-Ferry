@@ -14,9 +14,9 @@ Built by **[Abhishek Dey](https://github.com/thegtagamer)** · [abhishek.dhnbd@g
 
 Walkthrough of MailFerry — connect Gmail, open an Outlook archive, and migrate.
 
-https://github.com/thegtagamer/Mail-Ferry/raw/master/docs/demo/mail-ferry.mp4
+https://github.com/user-attachments/assets/f12809c0-c926-44b5-a974-6b3e776dd53e
 
-[Download / open demo](./docs/demo/mail-ferry.mp4)
+[Download demo video](./docs/demo/mail-ferry.mp4)
 
 ---
 
