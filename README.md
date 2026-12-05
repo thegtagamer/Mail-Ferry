@@ -16,7 +16,7 @@ Walkthrough of MailFerry — connect Gmail, open an Outlook archive, and migrate
 
 https://github.com/thegtagamer/Mail-Ferry/raw/master/docs/demo/mail-ferry.mp4
 
-([Download demo](./docs/demo/mail-ferry.mp4) · [docs/demo/mail-ferry.mp4](./docs/demo/mail-ferry.mp4))
+[Download / open demo](./docs/demo/mail-ferry.mp4)
 
 ---
 
