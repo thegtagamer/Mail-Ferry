@@ -10,8 +10,10 @@
 
 ### Prebuilt (recommended)
 
-- **macOS:** open `MailFerry-1.0.0.dmg`, drag MailFerry to Applications, launch  
-- **Windows:** run `MailFerry Setup 1.0.0.exe` and follow the installer  
+From the [v1.0.0 release](https://github.com/thegtagamer/Mail-Ferry/releases/tag/v1.0.0):
+
+- **macOS:** [MailFerry-1.0.0.dmg](https://github.com/thegtagamer/Mail-Ferry/releases/download/v1.0.0/MailFerry-1.0.0.dmg) — open, drag to Applications, launch  
+- **Windows:** [MailFerry-Setup-1.0.0.exe](https://github.com/thegtagamer/Mail-Ferry/releases/download/v1.0.0/MailFerry-Setup-1.0.0.exe) — run the installer  
 
 > First launch on macOS may require **System Settings → Privacy & Security** → Open Anyway if the build is unsigned.
 

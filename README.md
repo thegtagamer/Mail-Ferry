@@ -28,12 +28,16 @@ It is **open source** so others in the same bind can use it, request features, a
 
 ## Downloads
 
-| Platform | Artifact | How |
-|----------|----------|-----|
-| **macOS** | `MailFerry-1.0.0.dmg` | `npm run dist:mac` → `release/` |
-| **Windows** | `MailFerry Setup 1.0.0.exe` | `npm run dist:win` → `release/` |
+**[v1.0.0 release](https://github.com/thegtagamer/Mail-Ferry/releases/tag/v1.0.0)** — grab an installer and go:
 
-Prebuilt files land in the `release/` folder after you run the packagers below (or attach them to a GitHub Release).
+| Platform | Download |
+|----------|----------|
+| **macOS** (Apple Silicon) | [MailFerry-1.0.0.dmg](https://github.com/thegtagamer/Mail-Ferry/releases/download/v1.0.0/MailFerry-1.0.0.dmg) |
+| **Windows** (x64) | [MailFerry-Setup-1.0.0.exe](https://github.com/thegtagamer/Mail-Ferry/releases/download/v1.0.0/MailFerry-Setup-1.0.0.exe) |
+
+Unsigned first launch: on macOS you may need **System Settings → Privacy & Security → Open Anyway**. On Windows, SmartScreen may ask you to confirm.
+
+Build locally anytime with `npm run dist:mac` / `npm run dist:win` → `release/`.
 
 ---
 
