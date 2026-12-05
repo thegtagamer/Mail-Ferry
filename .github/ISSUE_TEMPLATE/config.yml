@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Email the author
+    url: mailto:abhishek.dhnbd@gmail.com?subject=MailFerry%20feedback
+    about: Prefer email for private or sensitive details (no secrets / no full mailbox dumps).
+  - name: Contributing guide
+    url: https://github.com/thegtagamer/mailferry/blob/main/CONTRIBUTING.md
+    about: How to set up the project and open pull requests.

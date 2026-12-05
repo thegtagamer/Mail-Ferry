@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'"
+    />
+    <title>Set up Google connection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./setup.css" />
+  </head>
+  <body>
+    <header class="setup-top">
+      <div class="title-row">
+        <div>
+          <h1>Set up Google connection</h1>
+          <p class="sub">
+            We’ll watch the Google page below and tell you exactly what to click. When credentials appear
+            or download, we fill them in automatically.
+          </p>
+        </div>
+        <button type="button" id="btn-cancel" class="btn ghost tiny">Cancel</button>
+      </div>
+
+      <div id="coach" class="coach info" role="status">
+        <div class="coach-kicker" id="coach-kicker">Watching this page…</div>
+        <div class="coach-title" id="coach-title">Getting ready</div>
+        <div class="coach-body" id="coach-body">Sign in to Google Cloud if asked, then follow the tip here.</div>
+        <div class="coach-actions">
+          <button type="button" id="btn-coach-cta" class="btn primary tiny hidden">Do this for me</button>
+          <span id="coach-badge" class="badge hidden">First Mate</span>
+        </div>
+      </div>
+
+      <div class="step-btns">
+        <button type="button" data-nav="enableGmail" data-step="1" class="chip active">1. Enable Gmail API</button>
+        <button type="button" data-nav="testUsers" data-step="2" class="chip">2. Add test user</button>
+        <button type="button" data-nav="createClient" data-step="3" class="chip">3. Create Desktop client</button>
+        <button type="button" data-nav="credentials" data-step="4" class="chip">4. Your clients</button>
+      </div>
+    </header>
+
+    <section class="setup-form">
+      <div id="done-banner" class="done-banner hidden">
+        <strong>You’re done.</strong>
+        <span id="done-message">Google connection is saved. You can connect Gmail in the main window.</span>
+      </div>
+      <div class="fields">
+        <label>
+          Client ID
+          <input id="client-id" type="text" placeholder="Filled automatically when ready" autocomplete="off" />
+        </label>
+        <label>
+          Client secret
+          <input id="client-secret" type="password" placeholder="Filled automatically when ready" autocomplete="off" />
+        </label>
+      </div>
+      <details class="advanced">
+        <summary>Or paste the downloaded JSON manually</summary>
+        <textarea id="json-text" rows="3" placeholder='{ "installed": { "client_id": "…", "client_secret": "…" } }'></textarea>
+      </details>
+      <div class="actions">
+        <div id="setup-status" class="status"></div>
+        <button type="button" id="btn-save" class="btn primary">Save & continue</button>
+      </div>
+    </section>
+
+    <script type="module" src="./setup.js"></script>
+  </body>
+</html>

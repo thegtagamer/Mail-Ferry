@@ -1,0 +1,29 @@
+name: Feedback or comment
+description: General comments, suggestions, or questions — not a bug or feature request
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for comments, UX notes, documentation gaps, or anything that doesn’t fit Bug / Feature.
+        Prefer email only if you must share private details: abhishek.dhnbd@gmail.com
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of feedback
+      options:
+        - General comment
+        - Suggestion / idea
+        - Documentation
+        - Question
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Your feedback
+      placeholder: What’s on your mind?
+    validations:
+      required: true

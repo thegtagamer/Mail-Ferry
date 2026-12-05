@@ -1,0 +1,53 @@
+name: Bug report
+description: Something broke or didn’t work as expected
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve MailFerry. Fill in what you can — partial reports are still useful.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: archive
+    attributes:
+      label: Archive type (if relevant)
+      options:
+        - .olm (Outlook for Mac)
+        - .pst (Outlook for Windows)
+        - Not sure / N/A
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: MailFerry version
+      description: Shown in the app footer (e.g. 1.0.0)
+      placeholder: "1.0.0"
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, and what you expected instead.
+      placeholder: |
+        1. …
+        2. …
+        Expected: …
+        Actual: …
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or screenshots
+      description: Paste error text if you have it. Do not include API keys, OAuth secrets, or private email content.

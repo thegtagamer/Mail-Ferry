@@ -1,0 +1,95 @@
+{
+  "name": "mailferry",
+  "version": "1.0.0",
+  "description": "MailFerry — migrate Outlook OLM/PST mail into Gmail",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder --mac --win",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:win": "electron-builder --win nsis",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": [
+    "mailferry",
+    "olm",
+    "pst",
+    "outlook",
+    "gmail",
+    "migration",
+    "electron",
+    "alumni",
+    "first-mate"
+  ],
+  "author": "Abhishek Dey <abhishek.dhnbd@gmail.com> (https://github.com/thegtagamer)",
+  "homepage": "https://github.com/thegtagamer/Mail-Ferry",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thegtagamer/Mail-Ferry.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thegtagamer/Mail-Ferry/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "fast-xml-parser": "^4.5.1",
+    "googleapis": "^144.0.0",
+    "nodemailer": "^6.9.16",
+    "pst-extractor": "^1.12.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.thegtagamer.mailferry",
+    "productName": "MailFerry",
+    "copyright": "Copyright © 2026 Abhishek Dey",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "package.json",
+      "oauth-config.example.json"
+    ],
+    "extraResources": [
+      {
+        "from": "docs",
+        "to": "docs",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "MailFerry-${version}.${ext}"
+    },
+    "dmg": {
+      "title": "MailFerry ${version}"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "MailFerry-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "MailFerry"
+    }
+  }
+}

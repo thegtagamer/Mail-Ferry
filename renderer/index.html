@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MailFerry — Outlook to Gmail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <div class="brand-name">MailFerry</div>
+            <div class="brand-sub">Carry Outlook mail safely into Gmail</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div id="auth-chip" class="auth-chip muted">Not connected</div>
+          <button type="button" id="btn-ai" class="btn ghost tiny" title="First Mate — onboard help">First Mate</button>
+          <button type="button" id="btn-settings" class="btn ghost tiny" title="Settings">Settings</button>
+          <button type="button" id="btn-disconnect" class="btn ghost tiny hidden">Disconnect</button>
+          <button type="button" id="btn-review" class="btn ghost tiny hidden">Review mail</button>
+          <button type="button" id="btn-back-wizard" class="btn ghost tiny hidden">Back to wizard</button>
+        </div>
+      </header>
+
+      <div id="migration-banner" class="migration-banner hidden" role="status">
+        <div>
+          <strong id="banner-title">Migration running</strong>
+          <span id="banner-detail">Other actions are paused until this finishes.</span>
+        </div>
+        <button type="button" id="btn-banner-view" class="btn tiny primary">View progress</button>
+      </div>
+
+      <!-- WIZARD -->
+      <section id="wizard" class="wizard">
+        <nav class="stepper" aria-label="Migration steps">
+          <button type="button" class="step active" data-goto="1"><span>1</span> Connect</button>
+          <button type="button" class="step" data-goto="2"><span>2</span> Open archive</button>
+          <button type="button" class="step" data-goto="3"><span>3</span> Choose</button>
+          <button type="button" class="step" data-goto="4"><span>4</span> Migrate</button>
+        </nav>
+
+        <div class="wizard-card">
+          <!-- Step 1 -->
+          <div class="wizard-step" id="step-1">
+            <h1>Connect your Gmail</h1>
+            <p class="lede">
+              Sign in so MailFerry can place your Outlook emails into Gmail. Your archive stays on
+              this computer — nothing is uploaded to us.
+            </p>
+
+            <details class="guide-panel" open>
+              <summary>How do I get an Outlook archive?</summary>
+              <div class="guide-grid">
+                <article class="guide-card">
+                  <h3>Export .olm (Mac)</h3>
+                  <ol>
+                    <li>Open the <strong>Outlook</strong> desktop app.</li>
+                    <li>
+                      <strong>Required:</strong> switch to Legacy Outlook —
+                      <strong>Help → Revert to Legacy Outlook</strong>.
+                      If asked to try the new Outlook, choose <strong>Not Now</strong>.
+                    </li>
+                    <li>Go to <strong>File → Export</strong> (or <strong>Tools → Export</strong>).</li>
+                    <li>Choose items to export (usually mail folders).</li>
+                    <li>Pick format <strong>Outlook for Mac Data File (.olm)</strong>.</li>
+                    <li>Save the file somewhere easy to find (Desktop/Downloads).</li>
+                  </ol>
+                </article>
+                <article class="guide-card">
+                  <h3>Export .pst (Windows)</h3>
+                  <ol>
+                    <li>Open the <strong>Outlook</strong> desktop app.</li>
+                    <li>
+                      <strong>Required:</strong> turn off <strong>New Outlook</strong> —
+                      use the toggle at the top-right, then choose
+                      <strong>Switch back to classic Outlook</strong>.
+                      (New Outlook cannot do a full mailbox export the way classic can.)
+                    </li>
+                    <li>Go to <strong>File → Open &amp; Export → Import/Export</strong>.</li>
+                    <li>Select <strong>Export to a file</strong> → Next.</li>
+                    <li>Choose <strong>Outlook Data File (.pst)</strong> → Next.</li>
+                    <li>Select your mailbox/folders → finish and save the .pst.</li>
+                  </ol>
+                </article>
+              </div>
+              <p class="guide-note">
+                Tip: New Outlook / the modern Mac app often hide full <code>.olm</code> /
+                <code>.pst</code> export — use <strong>Legacy</strong> (Mac) or
+                <strong>classic</strong> (Windows) first. Large mailboxes take a while; leave
+                Outlook open until export finishes.
+              </p>
+            </details>
+
+            <div id="step1-status" class="status-box"></div>
+            <div id="connect-recovery" class="recovery-panel hidden">
+              <strong>Google blocked sign-in (app still in Testing)</strong>
+              <p>
+                Add the same Gmail you sign in with as a <strong>Test user</strong>, then come back
+                and try again.
+              </p>
+              <div class="recovery-actions">
+                <button type="button" id="btn-fix-test-user" class="btn primary">Add test user</button>
+                <button type="button" id="btn-retry-connect" class="btn ghost">Try again</button>
+              </div>
+            </div>
+            <div class="wizard-actions">
+              <button type="button" id="btn-connect" class="btn primary large">Connect with Google</button>
+              <button type="button" id="btn-step1-next" class="btn primary large hidden">Continue</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="wizard-step hidden" id="step-2">
+            <h1>Open your Outlook archive</h1>
+            <p class="lede">
+              Choose an <code>.olm</code> (Mac) or <code>.pst</code> (Windows) file exported from Outlook.
+            </p>
+            <div id="olm-summary" class="summary-panel hidden"></div>
+            <div class="wizard-actions">
+              <button type="button" id="btn-pick-olm" class="btn primary large">Choose OLM or PST file</button>
+              <button type="button" id="btn-step2-back" class="btn ghost large">Back</button>
+              <button type="button" id="btn-step2-next" class="btn ghost large" disabled>Continue</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="wizard-step hidden" id="step-3">
+            <h1>What should we migrate?</h1>
+            <p class="lede">Choose what to bring over, then where it should land in Gmail.</p>
+
+            <h2 class="section-label">What to migrate</h2>
+            <div class="scope-options">
+              <label class="scope-card">
+                <input type="radio" name="scope" value="all" checked />
+                <div>
+                  <strong>Migrate everything</strong>
+                  <span id="scope-all-count">All emails in this archive</span>
+                </div>
+              </label>
+              <label class="scope-card">
+                <input type="radio" name="scope" value="folders" />
+                <div>
+                  <strong>Choose folders</strong>
+                  <span>Select which mail folders to bring over</span>
+                </div>
+              </label>
+            </div>
+
+            <div id="folder-picker" class="folder-picker hidden"></div>
+
+            <h2 class="section-label">Where in Gmail</h2>
+            <div class="scope-options">
+              <label class="scope-card">
+                <input type="radio" name="destination" value="preserve" checked />
+                <div>
+                  <strong>Keep Outlook folder names</strong>
+                  <span>Creates labels like <code>MailFerry/Inbox</code>, <code>MailFerry/Sent</code>, …</span>
+                </div>
+              </label>
+              <label class="scope-card">
+                <input type="radio" name="destination" value="single" />
+                <div>
+                  <strong>Put everything in one folder</strong>
+                  <span>All selected mail goes into a single Gmail label you name</span>
+                </div>
+              </label>
+            </div>
+
+            <div id="destination-name-wrap" class="destination-name hidden">
+              <label>
+                Gmail folder / label name
+                <input
+                  id="destination-label"
+                  type="text"
+                  value="MailFerry Import"
+                  placeholder="e.g. Outlook Import"
+                  maxlength="100"
+                />
+              </label>
+            </div>
+
+            <p class="hint">
+              Want to peek at messages first?
+              <button type="button" id="btn-open-review" class="linkish">Review mail</button>
+            </p>
+
+            <div class="wizard-actions">
+              <button type="button" id="btn-step3-back" class="btn ghost large">Back</button>
+              <button type="button" id="btn-start-migrate" class="btn primary large">Start migration</button>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="wizard-step hidden" id="step-4">
+            <h1 id="step4-title">Migrating your mail…</h1>
+            <p class="lede" id="step4-lede">
+              Progress is saved on this computer. Other controls stay locked while MailFerry works.
+            </p>
+
+            <div class="progress-block">
+              <progress id="wiz-progress" max="100" value="0"></progress>
+              <div id="wiz-progress-label" class="progress-label">Preparing…</div>
+              <div id="wiz-progress-detail" class="progress-detail"></div>
+              <div id="wiz-progress-meta" class="progress-meta"></div>
+            </div>
+
+            <div id="resume-panel" class="recovery-panel hidden">
+              <strong>Unfinished migration found</strong>
+              <p id="resume-detail">We can continue where you left off.</p>
+              <div class="recovery-actions">
+                <button type="button" id="btn-resume-migration" class="btn primary">Resume migration</button>
+                <button type="button" id="btn-discard-job" class="btn ghost">Discard</button>
+              </div>
+            </div>
+
+            <div id="done-panel" class="done-panel hidden">
+              <div id="done-stats" class="done-stats"></div>
+              <p id="done-note" class="lede"></p>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" id="btn-retry-failed" class="btn ghost large hidden">Retry failed</button>
+              <button type="button" id="btn-migrate-another" class="btn ghost large hidden">Migrate more</button>
+              <button type="button" id="btn-finish" class="btn primary large hidden">Done</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="app-footer">
+          <div>
+            <strong>MailFerry</strong> v1.0.0 · Outlook (.olm / .pst) → Gmail
+          </div>
+          <div class="author">
+            <span>Built by <strong>Abhishek Dey</strong></span>
+            <a class="author-link" href="mailto:abhishek.dhnbd@gmail.com" title="Email">
+              <svg class="author-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
+                />
+              </svg>
+              <span>abhishek.dhnbd@gmail.com</span>
+            </a>
+            <a
+              class="author-link"
+              href="https://github.com/thegtagamer"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="GitHub"
+            >
+              <svg class="author-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.43 7.86 10.96.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.21 1.79 1.21 1.04 1.8 2.73 1.28 3.4.98.11-.76.41-1.28.74-1.57-2.55-.29-5.23-1.29-5.23-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.51.11-3.15 0 0 .97-.31 3.18 1.19a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.5 3.17-1.19 3.17-1.19.64 1.64.24 2.85.12 3.15.75.81 1.2 1.84 1.2 3.11 0 4.45-2.69 5.43-5.25 5.72.42.37.79 1.1.79 2.22 0 1.6-.01 2.89-.01 3.28 0 .31.21.68.8.56A10.53 10.53 0 0 0 23.5 12C23.5 5.74 18.27.5 12 .5z"
+                />
+              </svg>
+              <span>thegtagamer</span>
+            </a>
+            <a
+              class="author-link"
+              href="https://github.com/thegtagamer/Mail-Ferry/issues/new/choose"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Report a bug, request a feature, or leave feedback"
+            >
+              <svg class="author-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"
+                />
+              </svg>
+              <span>Feedback</span>
+            </a>
+          </div>
+        </footer>
+      </section>
+
+      <!-- REVIEW MODE (advanced) -->
+      <main id="workspace" class="workspace hidden">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <div id="archive-name" class="archive-name">archive.olm</div>
+            <div id="archive-stats" class="archive-stats"></div>
+          </div>
+          <nav class="nav-tabs" role="tablist">
+            <button type="button" class="nav-tab active" data-tab="mail">Mail</button>
+            <button type="button" class="nav-tab" data-tab="contacts">Contacts</button>
+            <button type="button" class="nav-tab" data-tab="calendar">Calendar</button>
+          </nav>
+          <div id="folder-list" class="folder-list"></div>
+        </aside>
+
+        <section class="list-pane">
+          <div class="list-toolbar">
+            <input id="search" type="search" placeholder="Search subject, from, preview…" />
+          </div>
+          <div id="message-list" class="message-list"></div>
+          <div id="alt-list" class="alt-list hidden"></div>
+        </section>
+
+        <section class="detail-pane">
+          <div id="detail-empty" class="detail-empty">Select a message to preview</div>
+          <article id="detail" class="detail hidden">
+            <header class="detail-header">
+              <h2 id="detail-subject"></h2>
+              <div id="detail-meta" class="detail-meta"></div>
+              <div id="detail-attachments" class="detail-attachments"></div>
+            </header>
+            <div id="detail-body" class="detail-body"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- BYOM settings -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card">
+        <header class="modal-head">
+          <div>
+            <h2 id="settings-title">First Mate</h2>
+            <p class="modal-sub">
+              Bring your own model so First Mate can help with Gmail setup, exports, and migration.
+              Keys stay on this computer.
+            </p>
+          </div>
+          <button type="button" id="btn-settings-close" class="btn ghost tiny">Close</button>
+        </header>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="llm-enabled" />
+          <span>Enable First Mate</span>
+        </label>
+
+        <label class="field-label">
+          Provider
+          <select id="llm-provider">
+            <option value="openai-compatible">OpenAI-compatible (Ollama, Groq, Together, …)</option>
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="anthropic">Anthropic</option>
+          </select>
+        </label>
+
+        <label class="field-label" id="llm-base-wrap">
+          Base URL
+          <input id="llm-base-url" type="url" placeholder="https://api.openai.com/v1" autocomplete="off" />
+        </label>
+
+        <label class="field-label">
+          API key
+          <input id="llm-api-key" type="password" placeholder="sk-… or your provider key" autocomplete="off" />
+        </label>
+
+        <label class="field-label">
+          Model
+          <input id="llm-model" type="text" placeholder="gpt-4o-mini" autocomplete="off" />
+        </label>
+
+        <label class="field-label">
+          Display name
+          <input id="llm-assistant-name" type="text" placeholder="First Mate" maxlength="40" />
+        </label>
+
+        <p class="hint" id="llm-hint">
+          For local models, point Base URL at e.g. <code>http://127.0.0.1:11434/v1</code> (Ollama) and use any API key string.
+        </p>
+
+        <div id="llm-test-result" class="status-box hidden"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-llm-test" class="btn ghost">Test connection</button>
+          <button type="button" id="btn-llm-save" class="btn primary">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- First Mate panel -->
+    <aside id="ai-panel" class="ai-panel hidden" aria-label="First Mate">
+      <header class="ai-panel-head">
+        <div>
+          <strong id="ai-panel-title">First Mate</strong>
+          <span id="ai-panel-status" class="ai-status muted">Not connected</span>
+        </div>
+        <div class="ai-panel-actions">
+          <button type="button" id="btn-ai-settings" class="btn ghost tiny">Settings</button>
+          <button type="button" id="btn-ai-close" class="btn ghost tiny">Close</button>
+        </div>
+      </header>
+      <div id="ai-messages" class="ai-messages"></div>
+      <form id="ai-form" class="ai-form">
+        <input
+          id="ai-input"
+          type="text"
+          placeholder="Ask First Mate about Gmail, exports, resume…"
+          maxlength="2000"
+          autocomplete="off"
+        />
+        <button type="submit" id="btn-ai-send" class="btn primary tiny">Send</button>
+      </form>
+    </aside>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

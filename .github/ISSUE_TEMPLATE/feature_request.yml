@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a new capability or improvement
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MailFerry is open source and shaped by people in the same bind (alumni mailbox shutdowns, Outlook → Gmail moves). Tell us what would help.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: e.g. I need to migrate calendar items as well as mail…
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like MailFerry to do?
+      description: Rough ideas are fine. Mockups or links welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: How important is this for you?
+      options:
+        - Nice to have
+        - Would use often
+        - Blocking my migration
+    validations:
+      required: false

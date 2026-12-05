@@ -1,0 +1,17 @@
+node_modules/
+dist/
+out/
+release/
+.DS_Store
+*.log
+credentials.json
+oauth-config.json
+token.json
+gmail-token.json
+llm-config.json
+.config/
+.olm-cache/
+*.olm
+*.pst
+.env
+.credentials/
